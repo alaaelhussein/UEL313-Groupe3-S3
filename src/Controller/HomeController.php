@@ -4,6 +4,7 @@ namespace Watson\Controller;
 
 use Silex\Application;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 class HomeController {
 
@@ -50,6 +51,21 @@ class HomeController {
         return $app['twig']->render('result_tag.html.twig', array(
             'links' => $links,
             'tag'   => $tag
+        ));
+    }
+
+    /**
+     * RSS 2.0 feed controller : the 15 latest links.
+     *
+     * @param Application $app Silex application
+     */
+    public function rssAction(Application $app) {
+        $links = $app['dao.link']->findLatest(15);
+        $xml   = $app['twig']->render('rss.xml.twig', array('links' => $links));
+
+        // Tell the browser (or the feed reader) that this is a RSS feed, not HTML
+        return new Response($xml, 200, array(
+            'Content-Type' => 'application/rss+xml; charset=UTF-8'
         ));
     }
 
