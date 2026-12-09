@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <channel>
+        <title>Watson - Derniers liens</title>
+        <link>{{ url('home') }}</link>
+        <description>Les 15 derniers liens partagés sur Watson.</description>
+        <language>fr-fr</language>
+        <lastBuildDate>{{ "now"|date("D, d M Y H:i:s O") }}</lastBuildDate>
+        <atom:link href="{{ url('rss') }}" rel="self" type="application/rss+xml" />
+{% for link in links %}
+        <item>
+            <title>{{ link.title }}</title>
+            <link>{{ url('link', { 'id': link.id }) }}</link>
+            <guid isPermaLink="true">{{ url('link', { 'id': link.id }) }}</guid>
+            <description>{{ link.desc|default('')|striptags }}</description>
+{% if link.user %}
+            <dc:creator>{{ link.user.username }}</dc:creator>
+{% endif %}
+{% for tag in link.tags|default([]) %}
+            <category>{{ tag.title }}</category>
+{% endfor %}
+        </item>
+{% endfor %}
+    </channel>
+</rss>
