@@ -69,6 +69,27 @@ class LinkDAO extends DAO
     }
 
     /**
+     * Return the most recent links (highest id first).
+     * The table has no date column : the id (AUTO_INCREMENT) gives the order of publication.
+     *
+     * @param integer $limit Number of links to return.
+     *
+     * @return array A list of links.
+     */
+    public function findLatest($limit = 15) {
+        $sql = "
+            SELECT * 
+            FROM tl_liens 
+            ORDER BY lien_id DESC
+            LIMIT ?
+        ";
+        // LIMIT needs an integer : we give the type to Doctrine DBAL
+        $result = $this->getDb()->fetchAll($sql, array((int) $limit), array(\PDO::PARAM_INT));
+
+        return $this->buildDomainObjects($result);
+    }
+
+    /**
      * Returns a list of all links matching the supplied tag id.
      *
      * @param integer $id The tag id.
@@ -128,6 +149,21 @@ class LinkDAO extends DAO
     public function delete($id) {
         // Delete the link
         $this->getDb()->delete('tl_liens', array('lien_id' => $id));
+    }
+
+    /**
+     * Converts several DB rows into an array of Link objects (key = link id).
+     *
+     * @param array $result The DB rows.
+     * @return array
+     */
+    private function buildDomainObjects($result) {
+        $_links = array();
+        foreach ($result as $row) {
+            $linkId          = $row['lien_id'];
+            $_links[$linkId] = $this->buildDomainObject($row);
+        }
+        return $_links;
     }
 
     /**
