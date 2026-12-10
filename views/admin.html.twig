@@ -66,6 +66,27 @@
         {% else %}
         <div class="alert alert-warning">No links found.</div>
         {% endif %}
+        {% if total_pages > 1 %}
+        {% set first_page = max(1, min(current_page - 2, total_pages - 4)) %}
+        {% set last_page = min(first_page + 4, total_pages) %}
+        <nav aria-label="Link pagination">
+            <ul class="pagination">
+                {% if current_page > 1 %}
+                <li><a href="{{ path('admin', {'page': current_page - 1}) }}" aria-label="Previous page">‹</a></li>
+                {% endif %}
+                {% for page in first_page..last_page %}
+                    {% if page == current_page %}
+                    <li class="active"><span aria-current="page">{{ page }}</span></li>
+                    {% else %}
+                    <li><a href="{{ path('admin', {'page': page}) }}">{{ page }}</a></li>
+                    {% endif %}
+                {% endfor %}
+                {% if current_page < total_pages %}
+                <li><a href="{{ path('admin', {'page': current_page + 1}) }}" aria-label="Next page">›</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
     </div>
 
     <div class="tab-pane fade adminTable" id="users">

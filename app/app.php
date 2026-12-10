@@ -5,8 +5,8 @@ use Symfony\Component\Debug\ExceptionHandler;
 use Symfony\Component\HttpFoundation\Request;
 
 // Register global error and exception handlers
-ErrorHandler::register();
-ExceptionHandler::register();
+ErrorHandler::register(); // A.S: uses the static method from the base class to instantiate the handler
+ExceptionHandler::register(); // A.S: why not use a more generic handler? wastes 2 instances.
 
 // Register service providers
 $app->register(new Silex\Provider\DoctrineServiceProvider());
@@ -45,7 +45,7 @@ $app->register(new Silex\Provider\ValidatorServiceProvider());
 $app->register(new Silex\Provider\MonologServiceProvider(), array(
     'monolog.logfile' => __DIR__.'/../var/logs/watson.log',
     'monolog.name' => 'Watson',
-    'monolog.level' => $app['monolog.level']
+    'monolog.level' => $app['monolog.level'] // A.S: the level is set in the config file (dev.php or prod.php)
 ));
 $app->register(new Silex\Provider\ServiceControllerServiceProvider());
 if (isset($app['debug']) && $app['debug']) {
@@ -54,11 +54,11 @@ if (isset($app['debug']) && $app['debug']) {
 
 // Register services
 $app['dao.user'] = $app->share(function ($app) {
-    return new Watson\DAO\UserDAO($app['db']);
+    return new Watson\DAO\UserDAO($app['db']); 
 });
 
 $app['dao.tag'] = $app->share(function ($app) {
-    return new Watson\DAO\TagDAO($app['db']);
+    return new Watson\DAO\TagDAO($app['db']); 
 });
 
 $app['dao.link'] = $app->share(function ($app) {

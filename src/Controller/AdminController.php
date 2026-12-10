@@ -2,6 +2,7 @@
 
 namespace Watson\Controller;
 
+use BcMath\Number;
 use Silex\Application;
 use Symfony\Component\HttpFoundation\Request;
 use Watson\Domain\Link;
@@ -12,16 +13,28 @@ use Watson\Form\Type\UserType;
 
 class AdminController {
 
+
     /**
      * Admin home page controller.
      *
+     * @param Request $request Incoming request
      * @param Application $app Silex application
      */
-    public function indexAction(Application $app) {
-        $links = $app['dao.link']->findAll();
+    public function indexAction(Request $request, Application $app) {
+        $linksPerPage = 15;
+        $linkDAO = $app['dao.link'];
+        // A.S: keep an empty pagianne at page 1 so the offset stays valid.
+        $totalPages = max(1, (int) ceil($linkDAO->countAll() / $linksPerPage));
+
+        $requestedPage = filter_var($request->query->get('page'), FILTER_VALIDATE_INT);
+        $currentPage = max(1, min($requestedPage ?: 1, $totalPages));
+
+        $links = $linkDAO->findByPage($currentPage, $linksPerPage);
         $users = $app['dao.user']->findAll();
         return $app['twig']->render('admin.html.twig', array(
             'links' => $links,
+            'current_page' => $currentPage,
+            'total_pages' => $totalPages,
             'users' => $users));
     }
 

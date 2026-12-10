@@ -2,6 +2,7 @@
 
 namespace Watson\DAO;
 
+use Watson\Controller\AdminController;
 use Watson\Domain\Link;
 
 class LinkDAO extends DAO
@@ -87,6 +88,46 @@ class LinkDAO extends DAO
         $result = $this->getDb()->fetchAll($sql, array((int) $limit), array(\PDO::PARAM_INT));
 
         return $this->buildDomainObjects($result);
+    }
+
+    /**
+     * Return the links for one pagianne, newest first.
+     *
+     * @param integer $pageIndex Page number starting at 1.
+     * @param integer $linksPerPage Maximum number of links to return.
+     *
+     * @return array Links for the requested page.
+     */
+    public function findByPage($pageIndex, $linksPerPage) {
+        $sql = "
+            SELECT *
+            FROM tl_liens
+            ORDER BY lien_id DESC
+            LIMIT ? OFFSET ?
+        ";
+        $offset = ($pageIndex - 1) * $linksPerPage;
+        $result = $this->getDb()->fetchAll(
+            $sql,
+            array($linksPerPage, $offset),
+            array(\PDO::PARAM_INT, \PDO::PARAM_INT)
+        );
+
+        return $this->buildDomainObjects($result);
+    }
+
+
+    /**
+     * Return the total numberianne of links in the database.
+     *
+     * @return integer The total number of links.
+     */
+    public function countAll() {
+        $sql = "
+            SELECT COUNT(*) AS link_count
+            FROM tl_liens
+        ";
+        $result = $this->getDb()->fetchAssoc($sql);
+        return (int) $result['link_count'];
     }
 
     /**
