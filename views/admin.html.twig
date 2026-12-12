@@ -1,3 +1,4 @@
+
 {% extends "layout.html.twig" %}
 {% set adminMenu = true %}
 
@@ -21,7 +22,13 @@
 <div class="tab-content">
     <div class="tab-pane fade in active adminTable" id="links">
         <a href="{{ path('admin_link_add') }}"><button type="button" class="btn btn-primary"><span class="glyphicon glyphicon-plus"></span> Add link</button></a>
+
         {% if links %}
+        <p class="text-muted">
+            Showing {{ (current_page - 1) * 15 + 1 }}–{{ (current_page - 1) * 15 + links|length }}
+            of {{ total_links }} links
+        </p>
+
         <div class="table-responsive">
             <table class="table table-hover table-condensed">
                 <thead>
@@ -66,27 +73,8 @@
         {% else %}
         <div class="alert alert-warning">No links found.</div>
         {% endif %}
-        {% if total_pages > 1 %}
-        {% set first_page = max(1, min(current_page - 2, total_pages - 4)) %}
-        {% set last_page = min(first_page + 4, total_pages) %}
-        <nav aria-label="Link pagination">
-            <ul class="pagination">
-                {% if current_page > 1 %}
-                <li><a href="{{ path('admin', {'page': current_page - 1}) }}" aria-label="Previous page">‹</a></li>
-                {% endif %}
-                {% for page in first_page..last_page %}
-                    {% if page == current_page %}
-                    <li class="active"><span aria-current="page">{{ page }}</span></li>
-                    {% else %}
-                    <li><a href="{{ path('admin', {'page': page}) }}">{{ page }}</a></li>
-                    {% endif %}
-                {% endfor %}
-                {% if current_page < total_pages %}
-                <li><a href="{{ path('admin', {'page': current_page + 1}) }}" aria-label="Next page">›</a></li>
-                {% endif %}
-            </ul>
-        </nav>
-        {% endif %}
+
+        {% include '_pagination.html.twig' %}
     </div>
 
     <div class="tab-pane fade adminTable" id="users">
@@ -102,7 +90,7 @@
                 </thead>
                 {% for user in users %}
                 <tr>
-                    <td>{{ user.username }}</a></td>
+                    <td>{{ user.username }}</td>
                     <td>
                         <a href="{{ path('admin_user_edit', { 'id': user.id }) }}" class="btn btn-info btn-xs" title="Edit"><span class="glyphicon glyphicon-edit"></span></a>
                         <button type="button" class="btn btn-danger btn-xs" title="Delete" data-toggle="modal" data-target="#userDialog{{ user.id }}"><span class="glyphicon glyphicon-remove"></span>
