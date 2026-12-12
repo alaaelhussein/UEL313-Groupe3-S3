@@ -24,7 +24,8 @@ class AdminController {
         $linksPerPage = 15;
         $linkDAO = $app['dao.link'];
         // A.S: keep an empty pagianne at page 1 so the offset stays valid.
-        $totalPages = max(1, (int) ceil($linkDAO->countAll() / $linksPerPage));
+        $totalLinks = $linkDAO->countAll();
+        $totalPages = max(1, (int) ceil($totalLinks / $linksPerPage));
 
         $requestedPage = filter_var($request->query->get('page'), FILTER_VALIDATE_INT);
         $currentPage = max(1, min($requestedPage ?: 1, $totalPages));
@@ -35,6 +36,7 @@ class AdminController {
             'links' => $links,
             'current_page' => $currentPage,
             'total_pages' => $totalPages,
+            'total_links' => $totalLinks,
             'users' => $users));
     }
 
