@@ -1,22 +1,36 @@
-{% extends "layout.html.twig" %}
+﻿{% extends "layout.html.twig" %}
 
 {% block title %}Home{% endblock %}
 
 {% block content %}
-	<div class="row">
-		{% for link in links %}
-			<div class="col-md-4">
-			    <h2><a class="linkTitle" href="{{ path('link', { 'id': link.id }) }}">{{ link.title }}</a></h2>
-			    <p>{{ link.desc }}</p>
-			    <a href="{{ link.url }}" title="" target="_blank">Open ></a>
-			    <em>(by {{ link.user.username }})</em>
+    <div class="jumbotron">
+        <h1>Welcome to Watson</h1>
+        <p>Discover and share useful links with the community.</p>
+        <p>
+            <a class="btn btn-primary btn-lg" href="{{ path('rss') }}">
+                <span class="glyphicon glyphicon-rss"></span> RSS Feed
+            </a>
+        </p>
+    </div>
 
-			    {% for tag in link.tags %}
-			    	<a href="{{ path('tag', { 'id': tag.id }) }}" title="Filtrer">
-			    		{{ tag.title }}
-			    	</a>
-			    {% endfor %}
-			</div>
-		{% endfor %}
-	</div>
+    <div class="row">
+        <div class="col-sm-8">
+            <h2>Latest links</h2>
+        </div>
+        <div class="col-sm-4">
+            <input type="search" id="linkFilter"
+                   class="form-control"
+                   placeholder="Filter links...">
+        </div>
+    </div>
+
+    <div class="row" id="linkList">
+        {% for link in links %}
+            {% include "_link_card.html.twig" with {'link': link} %}
+        {% else %}
+            <div class="col-xs-12">
+                <p>No links available yet.</p>
+            </div>
+        {% endfor %}
+    </div>
 {% endblock %}
