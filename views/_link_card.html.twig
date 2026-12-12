@@ -1,0 +1,28 @@
+<div class="link-column col-md-4 col-sm-6">
+    <article class="link-card">
+        <h2>
+            <a class="linkTitle" href="{{ path('link', { 'id': link.id }) }}">
+                {{ link.title }}
+            </a>
+        </h2>
+
+        <p>{{ link.desc }}</p>
+
+        <a class="btn btn-primary btn-sm"
+           href="{{ link.url }}"
+           target="_blank"
+           rel="noopener noreferrer">
+            <span class="glyphicon glyphicon-new-window"></span> Open link
+        </a>
+
+        <p><small>By {{ link.user.username }}</small></p>
+
+        <div class="link-tags">
+            {% for tag in link.tags %}
+                <a class="tag" href="{{ path('tag', { 'id': tag.id }) }}">
+                    {{ tag.title }}
+                </a>
+            {% endfor %}
+        </div>
+    </article>
+</div>

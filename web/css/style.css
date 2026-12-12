@@ -1,25 +1,105 @@
-body { 
-    padding-top: 100px; 
+﻿/* Watson visual theme */
+:root {
+    --watson-blue: #173b63;
+    --watson-orange: #f28c28;
+    --watson-light: #f4f7fb;
+    --watson-text: #263445;
 }
 
-#logo{
-	width:230px;
-	height: 0;
-	display: block;
-	overflow: hidden;
-	padding-top: 76px;
-	font-size: 0;
-	background: url("../images/logo.png") no-repeat center center;
+body {
+    padding-top: 100px;
+    background: var(--watson-light);
+    color: var(--watson-text);
+    font-family: Arial, sans-serif;
+}
+
+#logo {
+    display: block;
+    height: 50px;
+    min-width: 130px;
+    background: url("../images/logo.png") no-repeat left center;
+    background-size: contain;
+    color: transparent;
+    font-size: 0;
+}
+
+.navbar-inverse {
+    background-color: var(--watson-blue);
+    border-color: var(--watson-blue);
+}
+
+.navbar-inverse .navbar-nav > li > a:hover,
+.navbar-inverse .navbar-nav > .active > a {
+    background-color: #24527e;
+    color: #fff;
+}
+
+.navbar-inverse .navbar-brand {
+    color: #fff;
+}
+
+h1, h2, h3 {
+    color: var(--watson-blue);
+}
+
+a {
+    color: var(--watson-blue);
+}
+
+a:hover, a:focus {
+    color: var(--watson-orange);
+}
+
+.link-card {
+    background: #fff;
+    border: 1px solid #e1e7ef;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    min-height: 210px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.link-card h2 {
+    margin-top: 0;
+    font-size: 21px;
+}
+
+.link-card .btn {
+    margin-top: 10px;
+}
+
+.tag {
+    display: inline-block;
+    background: #fff0df;
+    color: #a65300;
+    border-radius: 12px;
+    padding: 4px 9px;
+    margin: 3px;
+    font-size: 12px;
+}
+
+.btn-primary {
+    background-color: var(--watson-blue);
+    border-color: var(--watson-blue);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--watson-orange);
+    border-color: var(--watson-orange);
 }
 
 .footer {
-    border-top: 1px solid #ccc;
-    padding-top: 10px;
+    border-top: 1px solid #ddd;
+    padding: 20px 0;
     text-align: center;
     margin-top: 30px;
+    color: #687789;
 }
 
-.articleTitle:hover, .articleTitle:focus {
+.articleTitle:hover,
+.articleTitle:focus {
     text-decoration: none;
 }
 
@@ -31,4 +111,18 @@ body {
 #errorPanel {
     padding-top: 30px;
     padding-bottom: 10px;
+}
+
+@media (max-width: 767px) {
+    body {
+        padding-top: 75px;
+    }
+
+    .link-card {
+        min-height: 0;
+    }
+
+    .footer {
+        font-size: 12px;
+    }
 }
